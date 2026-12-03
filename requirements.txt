@@ -1,0 +1,11 @@
+numpy
+pandas
+pyarrow
+plotly
+scikit-learn
+joblib
+nycflights13
+setuptools<81
+streamlit
+ipykernel
+nbformat
