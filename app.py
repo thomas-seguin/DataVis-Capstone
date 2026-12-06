@@ -21,7 +21,6 @@ from capstone.chart8 import busiest_route, chart8
 
 st.set_page_config(page_title="NYC Flights 2013", layout="wide")
 
-# Columns that uniquely identify a flight in both the raw and the cleaned data
 FLIGHT_KEY = ["year", "month", "day", "carrier", "flight", "origin", "sched_dep_time"]
 
 
@@ -41,8 +40,6 @@ def load_raw_tables():
 def load_results(name):
     return joblib.load(f"{DATA_DIR}/{name}_results.joblib")
 
-
-# How each raw table appears in the cleaned data, one row per weather hour / plane / destination
 WEATHER_COLS = ["temp", "dewp", "humid", "wind_dir", "wind_speed", "precip", "pressure", "visib", "has_gust"]
 PLANE_COLS = ["plane_year", "plane_type", "manufacturer", "plane_model", "engines", "seats", "plane_speed", "engine_type"]
 AIRPORT_COLS = ["dest_name", "dest_lat", "dest_lon"]
@@ -65,7 +62,6 @@ def cleaned_airports():
 
 
 def with_status(before_keys, cleaned, on, found, missing):
-    """Look up rows of a raw table in the cleaned data and label whether each was found."""
     after = before_keys.merge(cleaned, on=on, how="left", indicator=True)
     after.insert(0, "status", after.pop("_merge").map({"both": found, "left_only": missing}).astype(str))
     return after
